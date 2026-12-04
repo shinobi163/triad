@@ -1,6 +1,6 @@
 // Which day's puzzles to show. Wits #1 is START; each local midnight is the
 // next number. Every game keeps a list of days and shows `pick(list, n)`.
-export const START = '2026-11-26';
+export const START = '2026-12-04';
 
 const MS_PER_DAY = 86_400_000;
 const midnight = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());

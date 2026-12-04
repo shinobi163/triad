@@ -1,6 +1,6 @@
 // Shared by the checkers: how long each game's list of days lasts.
 // Wits #1 is START (keep in step with app/src/daily.js).
-export const START = '2026-11-26';
+export const START = '2026-12-04';
 const WARN_DAYS = 7;
 
 export function reportRunway(game, count) {

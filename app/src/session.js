@@ -3,7 +3,7 @@
 // (private mode, cleared site data) it quietly works for this visit only.
 import { dayNumber } from './daily.js';
 
-const STORAGE_KEY = 'wits:v1';
+const STORAGE_KEY = 'wits:v2';
 const KEEP_DAYS = 60;   // game states older than this are dropped on load
 
 // Keys that belong to a day look like `rungs-12-…`; their day is the number.

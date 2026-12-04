@@ -28,7 +28,7 @@ npm run dev
 
 Open http://localhost:5173. Each game also has its own address (`#rungs`, `#lockpick`, …).
 
-- **Daily puzzles.** Wits #1 is 26 November 2026; each local midnight is the next number (`app/src/daily.js`). The opening screen shows **#N**, and **‹ ›** step back through earlier days (never ahead of today). In development, `?day=N` opens any day: http://localhost:5173/?day=5
+- **Daily puzzles.** Wits #1 is 4 December 2026; each local midnight is the next number (`app/src/daily.js`). The opening screen shows **#N**, and **‹ ›** step back through earlier days (never ahead of today). In development, `?day=N` opens any day: http://localhost:5173/?day=5
 - Every game opens on a How-to screen (three lines, one example, **Play**) the first time you open it; **?** brings it back.
 - **‹ Games** (top left) and **‹ Back to all games** (on every results card) return to the list at any time; the browser Back button works too. Leaving keeps the game as it was.
 - Every game has **Give up** (tap twice), which ends the game and shows the answer.
@@ -38,7 +38,7 @@ Open http://localhost:5173. Each game also has its own address (`#rungs`, `#lock
 
 ## Daily puzzles
 
-Each game's `puzzles.json` holds a list of `days`; day N plays entry N (and wraps round to the top if the list runs out, so the site never breaks). Today there are 15 days per game, running to 10 December 2026. To add more, append entries and run `npm run check`: every checker prints how long its list lasts and warns when fewer than 7 days are left. Keep `START` in `app/src/daily.js` and `words/days.mjs` the same.
+Each game's `puzzles.json` holds a list of `days`; day N plays entry N (and wraps round to the top if the list runs out, so the site never breaks). Today there are 15 days per game, running to 18 December 2026. To add more, append entries and run `npm run check`: every checker prints how long its list lasts and warns when fewer than 7 days are left. Keep `START` in `app/src/daily.js` and `words/days.mjs` the same.
 
 | Game | One day is | Notes |
 | --- | --- | --- |
