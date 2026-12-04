@@ -118,9 +118,9 @@ function HintPattern({ hint, cat }) {
   const shown = cat.shown.get(hint.word);
   const lastAt = shown.length - 1;
   return (
-    <p className="mt-1 text-center font-mono text-lg tracking-[0.3em] text-ink/70" aria-label="Hint">
+    <p className="mt-1 text-center font-mono text-lg tracking-[0.3em] text-muted" aria-label="Hint">
       {[...shown].map((ch, i) => (ch === ' ' ? ' ' : i === 0 || (hint.level > 1 && i === lastAt) ? ch : '_')).join('')}
-      <span className="ml-2 font-sans text-xs tracking-normal text-ink/50">{letters(shown).length} letters</span>
+      <span className="ml-2 font-sans text-xs tracking-normal text-muted">{letters(shown).length} letters</span>
     </p>
   );
 }
@@ -151,7 +151,7 @@ export default function Relay({ day, onHome }) {
   };
 
   return (
-    <GameFrame title="Relay" clock={formatTime(Math.max(0, LIMIT - state.elapsed))} onHome={onHome} onHelp={() => setHowTo(true)}>
+    <GameFrame game="relay" title="Relay" clock={formatTime(Math.max(0, LIMIT - state.elapsed))} onHome={onHome} onHelp={() => setHowTo(true)}>
       {howTo ? (
         <HowTo
           onPlay={() => setHowTo(false)}
@@ -168,17 +168,17 @@ export default function Relay({ day, onHome }) {
         />
       ) : done ? (
         <div className="flex flex-1 flex-col items-center justify-center text-center">
-          <p className="font-serif text-3xl font-bold">{links} links</p>
-          <button type="button" onClick={() => setShowResults(true)} className="mt-6 w-full rounded-full bg-ink py-3 font-bold text-white">
+          <p className="font-display text-3xl font-bold">{links} links</p>
+          <button type="button" onClick={() => setShowResults(true)} className="press mt-6 w-full rounded-xl border-2.5 border-ink bg-ink py-3 font-display font-bold text-white shadow-[4px_4px_0_var(--accent)]">
             Results
           </button>
         </div>
       ) : (
         <>
-          <p className="mt-6 text-center text-sm text-ink/70">
+          <p className="mt-6 text-center text-sm text-muted">
             {name} · Links <b className="font-mono text-ink">{links}</b>
           </p>
-          <ol className="mt-4 flex flex-wrap justify-center gap-x-2 gap-y-1 font-mono text-sm text-ink/40" aria-label="Chain so far">
+          <ol className="mt-4 flex flex-wrap justify-center gap-x-2 gap-y-1 font-mono text-sm text-muted" aria-label="Chain so far">
             {/* the last five words; · instead of → where a Pass broke the chain */}
             {state.chain.slice(-6, -1).map((c, i, shown) => {
               const next = shown[i + 1] ?? state.chain[state.chain.length - 1];
@@ -195,18 +195,18 @@ export default function Relay({ day, onHome }) {
               {stuck ? `No ${thing} left starting with ${prev.slice(-1)}. Pass.` : note?.text}
             </p>
             {state.hint && <HintPattern hint={state.hint} cat={cat} />}
-            <div className="mt-2 flex justify-center gap-2">
+            <div className="mt-3 flex justify-center gap-3">
               {!stuck && (
                 <button
                   type="button"
                   onClick={() => dispatch({ type: 'hint' })}
                   disabled={state.hint?.level === 2}
-                  className="rounded-md px-4 py-2 text-sm font-semibold text-ink/60 hover:bg-black/5 hover:text-ink disabled:opacity-40"
+                  className="press rounded-lg border-2 border-ink bg-card px-4 py-2 text-sm font-semibold shadow-hard-sm disabled:opacity-40"
                 >
                   {state.hint ? 'More hint' : 'Hint'}
                 </button>
               )}
-              <button type="button" onClick={() => dispatch({ type: 'pass' })} className="rounded-md px-4 py-2 text-sm font-semibold text-ink/60 hover:bg-black/5 hover:text-ink">
+              <button type="button" onClick={() => dispatch({ type: 'pass' })} className="press rounded-lg border-2 border-ink bg-card px-4 py-2 text-sm font-semibold shadow-hard-sm">
                 Pass ›
               </button>
             </div>
@@ -233,7 +233,7 @@ export default function Relay({ day, onHome }) {
             ))}
           </p>
           {options(prev, cat, usedOf(state.chain, cat)).length > 0 && (
-            <p className="mt-3 text-sm text-ink/70">
+            <p className="mt-3 text-sm text-muted">
               Could have followed {SHOWN.get(prev)}:{' '}
               <span className="font-mono">{options(prev, cat, usedOf(state.chain, cat)).slice(0, 5).map((w) => SHOWN.get(w)).join(', ')}</span>
             </p>

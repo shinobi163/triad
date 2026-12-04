@@ -24,7 +24,7 @@ export default function WordInput({ onSubmit, maxLength, placeholder, buttonLabe
   };
 
   return (
-    <form onSubmit={submit} className={`flex gap-2 ${shaking ? 'animate-shake' : ''}`}>
+    <form onSubmit={submit} className={`flex gap-2.5 ${shaking ? 'animate-shake' : ''}`}>
       <input
         ref={input}
         value={value}
@@ -38,9 +38,9 @@ export default function WordInput({ onSubmit, maxLength, placeholder, buttonLabe
         autoCapitalize="characters"
         spellCheck={false}
         aria-label={placeholder}
-        className="min-w-0 flex-1 rounded-xl border-2 border-ink/20 bg-white px-4 py-3 font-mono text-lg uppercase tracking-[0.2em] outline-none placeholder:tracking-normal placeholder:text-ink/35 focus:border-ink disabled:opacity-50"
+        className="min-w-0 flex-1 rounded-xl border-2.5 border-ink bg-card px-4 py-3 font-mono text-lg font-bold uppercase tracking-[0.2em] shadow-hard outline-none placeholder:font-sans placeholder:font-normal placeholder:tracking-normal placeholder:text-ink/50 focus:shadow-[4px_4px_0_var(--accent,#121212)] focus-visible:outline-none disabled:opacity-50"
       />
-      <button type="submit" disabled={disabled} className="rounded-xl bg-ink px-5 font-bold text-white hover:bg-ink/85 disabled:opacity-40">
+      <button type="submit" disabled={disabled} className="press rounded-xl border-2.5 border-ink bg-ink px-5 font-display font-bold text-white shadow-[4px_4px_0_var(--accent,#121212)] disabled:opacity-40">
         {buttonLabel}
       </button>
     </form>

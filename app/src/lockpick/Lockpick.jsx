@@ -58,7 +58,7 @@ export function lockpickResults(day) {
 function LengthPicker({ value, onChange }) {
   return (
     <div className="mt-6">
-      <p className="text-xs font-bold uppercase tracking-[0.2em] text-ink/50">Word length</p>
+      <p className="text-xs font-bold uppercase tracking-[0.2em] text-muted">Word length</p>
       <div className="mt-2 grid grid-cols-3 gap-2" role="radiogroup" aria-label="Word length">
         {LENGTHS.map((n) => (
           <button
@@ -67,7 +67,7 @@ function LengthPicker({ value, onChange }) {
             role="radio"
             aria-checked={value === n}
             onClick={() => onChange(n)}
-            className={`rounded-xl border-2 py-2.5 font-bold ${value === n ? 'border-ink bg-ink text-white' : 'border-ink/15 hover:border-ink'}`}
+            className={`press rounded-xl border-2.5 py-2.5 font-display font-bold ${value === n ? 'border-ink bg-ink text-white shadow-[2px_2px_0_var(--accent)]' : 'border-ink bg-card shadow-hard-sm'}`}
           >
             {n} letters
             <span className="block text-xs font-normal opacity-70">{n === 4 ? 'Easy' : n === 5 ? 'Medium' : 'Hard'}</span>
@@ -92,10 +92,10 @@ function Meter({ p, guess }) {
         <span className="font-mono font-bold tracking-widest">{guess}</span>
         <span className="font-bold" style={{ color: heatColor(between) }}>{heatLabel(between)}</span>
       </div>
-      <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-black/10" role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(h * 100)} aria-label="How close">
+      <div className="mt-1 h-4 overflow-hidden rounded-full border-2 border-ink bg-card" role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(h * 100)} aria-label="How close">
         <div className="h-full rounded-full transition-all duration-500" style={{ width: `${Math.max(4, h * 100)}%`, background: heatColor(between) }} />
       </div>
-      <p className="mt-1 text-right text-xs text-ink/50">
+      <p className="mt-1 text-right text-xs text-muted">
         {between === 0 ? 'Right next to it' : between === 1 ? 'One word away' : `About ${between.toLocaleString()} words away`}
       </p>
     </div>
@@ -109,23 +109,23 @@ function Ladder({ p, guesses, done }) {
   const above = sorted.filter((g) => clue(g, p.secret) === 'after');
   const below = sorted.filter((g) => clue(g, p.secret) === 'before');
   const row = (w, near) => (
-    <li key={w} className={`flex items-center justify-center gap-3 font-mono text-lg tracking-[0.3em] ${near ? 'font-bold text-ink' : 'text-ink/35'}`}>
-      <span className="h-2 w-2 flex-none rounded-full" style={{ background: heatColor(wordsBetween(w, p.secret, p.sorted)) }} aria-hidden="true" />
+    <li key={w} className={`flex items-center justify-center gap-3 font-mono text-lg tracking-[0.3em] ${near ? 'font-bold text-ink' : 'text-ink/45'}`}>
+      <span className="h-2.5 w-2.5 flex-none rounded-full border border-ink" style={{ background: heatColor(wordsBetween(w, p.secret, p.sorted)) }} aria-hidden="true" />
       {w}
     </li>
   );
   return (
     <ol className="space-y-1" aria-label="Guesses in alphabetical order">
-      {above.length === 0 && <li className="text-center text-xs uppercase tracking-widest text-ink/35">A</li>}
+      {above.length === 0 && <li className="text-center text-xs uppercase tracking-widest text-muted">A</li>}
       {above.map((w, i) => row(w, i === above.length - 1))}
       <li
-        className={`my-2 rounded-xl py-3 text-center font-mono text-2xl font-bold tracking-[0.4em] text-white ${done ? 'bg-ok' : 'bg-ink'}`}
+        className={`my-2 rounded-xl border-2.5 border-ink py-3 text-center font-mono text-2xl font-bold tracking-[0.4em] shadow-hard ${done ? 'bg-okbg text-ink' : 'bg-ink text-white'}`}
         aria-label={done ? `The word: ${p.secret}` : 'The secret word is here'}
       >
         {done ? p.secret : '?'.repeat(p.n)}
       </li>
       {below.map((w, i) => row(w, i === 0))}
-      {below.length === 0 && <li className="text-center text-xs uppercase tracking-widest text-ink/35">Z</li>}
+      {below.length === 0 && <li className="text-center text-xs uppercase tracking-widest text-muted">Z</li>}
     </ol>
   );
 }
@@ -157,7 +157,7 @@ function Board({ day, p, howTo, setHowTo, onHome, children }) {
   };
 
   return (
-    <GameFrame title="Lockpick" clock={formatTime(state.elapsed)} onHome={onHome} onHelp={() => setHowTo(true)}>
+    <GameFrame game="lockpick" title="Lockpick" clock={formatTime(state.elapsed)} onHome={onHome} onHelp={() => setHowTo(true)}>
       {howTo ? (
         <HowTo
           onPlay={() => setHowTo(false)}
@@ -180,7 +180,7 @@ function Board({ day, p, howTo, setHowTo, onHome, children }) {
         </HowTo>
       ) : (
         <>
-          <p className="mt-6 text-center text-sm text-ink/70">
+          <p className="mt-6 text-center text-sm text-muted">
             {p.n}-letter word · Guess <b className="font-mono text-ink">{state.guesses.length}</b> · Par {p.par}
           </p>
           <div className="mt-4">
@@ -189,7 +189,7 @@ function Board({ day, p, howTo, setHowTo, onHome, children }) {
           {!done && state.guesses.length > 0 && <Meter p={p} guess={state.guesses[state.guesses.length - 1]} />}
           <div className="mt-6">
             {done ? (
-              <button type="button" onClick={() => setShowResults(true)} className="w-full rounded-full bg-ink py-3 font-bold text-white">
+              <button type="button" onClick={() => setShowResults(true)} className="press w-full rounded-xl border-2.5 border-ink bg-ink py-3 font-display font-bold text-white shadow-[4px_4px_0_var(--accent)]">
                 Results
               </button>
             ) : (

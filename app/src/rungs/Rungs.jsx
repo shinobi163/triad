@@ -61,16 +61,16 @@ export function rungsResults(day) {
 // One word as letter tiles; `changed` marks the letter that differs from the word above.
 function Rung({ word, changed, tone = 'normal' }) {
   return (
-    <div className="flex justify-center gap-1.5">
+    <div className="flex justify-center gap-2">
       {[...word].map((ch, i) => (
         <span
           key={i}
-          className={`grid h-11 w-11 place-items-center rounded-lg font-mono text-xl font-bold ${
+          className={`grid h-12 w-12 place-items-center rounded-xl border-2.5 border-ink font-display text-2xl font-bold ${
             tone === 'target'
-              ? 'border-2 border-dashed border-ink/25 text-ink/45'
+              ? 'border-dashed text-muted'
               : i === changed
-                ? 'bg-ink text-white'
-                : 'border-2 border-ink/15'
+                ? 'bg-[var(--accent)] shadow-hard-sm'
+                : 'bg-card shadow-hard-sm'
           }`}
         >
           {ch}
@@ -95,7 +95,7 @@ export default function Rungs({ day, onHome }) {
   };
 
   return (
-    <GameFrame title="Rungs" clock={formatTime(state.elapsed)} onHome={onHome} onHelp={() => setHowTo(true)}>
+    <GameFrame game="rungs" title="Rungs" clock={formatTime(state.elapsed)} onHome={onHome} onHelp={() => setHowTo(true)}>
       {howTo ? (
         <HowTo
           onPlay={() => setHowTo(false)}
@@ -112,23 +112,23 @@ export default function Rungs({ day, onHome }) {
         />
       ) : (
         <>
-          <p className="mt-6 text-center text-sm text-ink/70">
+          <p className="mt-6 text-center text-sm text-muted">
             <b className="font-mono text-ink">{PUZZLE.start}</b> to <b className="font-mono text-ink">{PUZZLE.end}</b>
           </p>
-          <div className="mt-5 space-y-1.5" aria-label="Ladder">
+          <div className="mt-5 space-y-2" aria-label="Ladder">
             {state.ladder.map((w, i) => (
               <Rung key={i} word={w} changed={i ? diffAt(state.ladder[i - 1], w) : -1} />
             ))}
             {!done && <Rung word={PUZZLE.end} tone="target" />}
           </div>
 
-          <p className="mt-5 text-center font-mono text-sm tabular-nums text-ink/70">
+          <p className="mt-5 text-center font-mono text-sm tabular-nums text-muted">
             Step <b className="text-ink">{state.steps}</b> · Par {PUZZLE.par}
           </p>
 
           <div className="mt-4">
             {done ? (
-              <button type="button" onClick={() => setShowResults(true)} className="w-full rounded-full bg-ink py-3 font-bold text-white">
+              <button type="button" onClick={() => setShowResults(true)} className="press w-full rounded-xl border-2.5 border-ink bg-ink py-3 font-display font-bold text-white shadow-[4px_4px_0_var(--accent)]">
                 Results
               </button>
             ) : (
@@ -155,13 +155,13 @@ export default function Rungs({ day, onHome }) {
           </StatRow>
           {state.gaveUp && state.ladder.length > 1 && (
             <>
-              <p className="mt-4 text-xs font-bold uppercase tracking-wider text-ink/50">
+              <p className="mt-4 text-xs font-bold uppercase tracking-wider text-muted">
                 From where you stopped: {state.gaveUp.length - 1} more steps
               </p>
               <p className="mt-1 font-mono text-sm">{state.gaveUp.join(' → ')}</p>
             </>
           )}
-          <p className="mt-4 text-xs font-bold uppercase tracking-wider text-ink/50">A shortest route from the start</p>
+          <p className="mt-4 text-xs font-bold uppercase tracking-wider text-muted">A shortest route from the start</p>
           <p className="mt-1 font-mono text-sm">{PUZZLE.route.join(' → ')}</p>
           <ResultActions
             onHome={onHome}

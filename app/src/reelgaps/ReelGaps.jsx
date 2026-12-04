@@ -80,7 +80,7 @@ export default function ReelGaps({ day, onHome }) {
   };
 
   return (
-    <GameFrame title="Reel Gaps" clock={formatTime(Math.max(0, LIMIT - state.elapsed))} onHome={onHome} onHelp={() => setHowTo(true)}>
+    <GameFrame game="reelgaps" title="Reel Gaps" clock={formatTime(Math.max(0, LIMIT - state.elapsed))} onHome={onHome} onHelp={() => setHowTo(true)}>
       {howTo ? (
         <HowTo
           onPlay={() => setHowTo(false)}
@@ -94,15 +94,15 @@ export default function ReelGaps({ day, onHome }) {
         />
       ) : done ? (
         <div className="flex flex-1 flex-col items-center justify-center text-center">
-          <p className="font-serif text-3xl font-bold">{solved} solved</p>
-          <button type="button" onClick={() => setShowResults(true)} className="mt-6 w-full rounded-full bg-ink py-3 font-bold text-white">
+          <p className="font-display text-3xl font-bold">{solved} solved</p>
+          <button type="button" onClick={() => setShowResults(true)} className="press mt-6 w-full rounded-xl border-2.5 border-ink bg-ink py-3 font-display font-bold text-white shadow-[4px_4px_0_var(--accent)]">
             Results
           </button>
         </div>
       ) : (
         <>
-          <p className="mt-6 text-center text-xs font-bold uppercase tracking-[0.2em] text-fire">Theme: {theme}</p>
-          <p className="mt-1 text-center text-sm text-ink/70">
+          <p className="mt-6 text-center"><span className="inline-block rounded-lg border-2 border-ink bg-[var(--accent)] px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] shadow-hard-sm">Theme: {theme}</span></p>
+          <p className="mt-1 text-center text-sm text-muted">
             Solved <b className="font-mono text-ink">{solved}</b> · Title {state.index + 1} of {TITLES.length}
           </p>
           <p
@@ -113,7 +113,7 @@ export default function ReelGaps({ day, onHome }) {
           </p>
           <div className="mt-10">
             <WordInput onSubmit={submit} placeholder="Movie title" shake={state.shake} />
-            <button type="button" onClick={() => dispatch({ type: 'skip' })} className="mx-auto mt-3 block rounded-md px-4 py-2 text-sm font-semibold text-ink/60 hover:bg-black/5 hover:text-ink">
+            <button type="button" onClick={() => dispatch({ type: 'skip' })} className="press rounded-lg border-2 border-ink bg-card px-4 py-2 text-sm font-semibold shadow-hard-sm mx-auto mt-4 block">
               Skip ›
             </button>
             <div className="mt-6">
@@ -136,7 +136,7 @@ export default function ReelGaps({ day, onHome }) {
               return (
                 <li key={title} className="flex gap-2">
                   <span className={ok ? 'text-ok' : 'text-bad'}>{ok ? '✓' : '✕'}</span>
-                  <span className="font-mono text-ink/50">{clueFor(title)}</span>
+                  <span className="font-mono text-muted">{clueFor(title)}</span>
                   <span className="ml-auto text-right font-semibold">{title}</span>
                 </li>
               );

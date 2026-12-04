@@ -2,27 +2,34 @@
 import { useEffect, useReducer, useState } from 'react';
 import { session } from '../session.js';
 import { markPlayed } from '../streak.js';
+import { GAME_COLOR } from '../theme.js';
 
 // ‹ Games on the left is always the way out. Leaving keeps the game as it is
-// (saved in this browser), so there is nothing to confirm.
-export function GameFrame({ title, clock, onHome, onHelp, children }) {
+// (saved in this browser), so there is nothing to confirm. `game` picks the
+// header colour, also set as --accent for anything inside that wants it.
+export function GameFrame({ game, title, clock, onHome, onHelp, children }) {
+  const accent = GAME_COLOR[game] ?? '#FFFFFF';
   return (
-    <div className="flex min-h-[100dvh] flex-col bg-paper">
-      <header className="border-b border-rule">
+    <div className="flex min-h-[100dvh] flex-col bg-paper" style={{ '--accent': accent }}>
+      <header className="border-b-2.5 border-ink" style={{ background: accent }}>
         <div className="mx-auto grid h-14 max-w-md grid-cols-[1fr_auto_1fr] items-center px-4">
           <button
             type="button"
             onClick={onHome}
-            className="-ml-2 justify-self-start rounded-md px-2 py-1.5 text-sm font-semibold hover:bg-black/5"
+            className="-ml-2 justify-self-start rounded-md px-2 py-1.5 text-sm font-bold hover:bg-black/10"
             aria-label="Back to all games"
           >
             ‹ Games
           </button>
-          <h1 className="font-serif text-lg font-bold">{title}</h1>
-          <div className="flex items-center gap-1 justify-self-end">
-            {clock != null && <span className="font-mono text-sm tabular-nums" aria-label="Time">{clock}</span>}
+          <h1 className="font-display text-xl font-bold">{title}</h1>
+          <div className="flex items-center gap-2 justify-self-end">
+            {clock != null && (
+              <span className="rounded-lg border-2 border-ink bg-card px-2 py-0.5 font-mono text-sm font-bold tabular-nums" aria-label="Time">
+                {clock}
+              </span>
+            )}
             {onHelp && (
-              <button type="button" onClick={onHelp} className="-mr-2 rounded-md px-2 py-1.5 text-sm font-bold hover:bg-black/5" aria-label="How to play">
+              <button type="button" onClick={onHelp} className="press grid h-8 w-8 place-items-center rounded-lg border-2 border-ink bg-card text-sm font-bold shadow-hard-sm" aria-label="How to play">
                 ?
               </button>
             )}
@@ -39,25 +46,25 @@ export function GameFrame({ title, clock, onHome, onHelp, children }) {
 export function HowTo({ lines, example, onPlay, playLabel = 'Play', children }) {
   return (
     <div className="flex flex-1 flex-col pt-8">
-      <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-ink/50">How to play</h2>
+      <h2 className="font-display text-2xl font-bold">How to play</h2>
       <ol className="mt-4 space-y-3 text-[1.05rem] leading-snug">
         {lines.map((line, i) => (
           <li key={i} className="flex gap-3">
-            <span className="font-mono text-sm leading-6 text-ink/40">{i + 1}</span>
+            <span className="grid h-6 w-6 flex-none place-items-center rounded-md border-2 border-ink font-mono text-xs font-bold" style={{ background: 'var(--accent)' }}>{i + 1}</span>
             <span>{line}</span>
           </li>
         ))}
       </ol>
-      {example && <div className="mt-6 rounded-xl bg-black/[0.04] p-4 text-sm">{example}</div>}
+      {example && <div className="box mt-6 p-4 text-sm">{example}</div>}
       {children}
-      <button type="button" onClick={onPlay} className="mt-auto w-full rounded-full bg-ink py-3.5 font-bold text-white hover:bg-ink/85">
+      <button type="button" onClick={onPlay} className="press mt-auto w-full rounded-xl border-2.5 border-ink bg-ink py-3.5 font-display text-lg font-bold text-white shadow-[4px_4px_0_var(--accent)]">
         {playLabel}
       </button>
     </div>
   );
 }
 
-// The How-to shows the first time a game opens each visit; ? brings it back.
+// The How-to shows the first time you open a game; ? brings it back.
 export function useHowTo(id) {
   const key = `howto-${id}`;
   const [open, setOpen] = useState(() => !session.get(key));
@@ -106,7 +113,7 @@ export function GiveUp({ onGiveUp }) {
     <button
       type="button"
       onClick={() => (armed ? onGiveUp() : setArmed(true))}
-      className={`mx-auto block rounded-md px-4 py-2 text-sm font-semibold hover:bg-black/5 ${armed ? 'text-bad' : 'text-ink/50 hover:text-ink'}`}
+      className={`press mx-auto block rounded-lg border-2 border-ink px-4 py-2 text-sm font-semibold shadow-hard-sm ${armed ? 'bg-bad text-white' : 'bg-card text-ink'}`}
     >
       {armed ? 'Tap again to show the answer' : 'Give up'}
     </button>

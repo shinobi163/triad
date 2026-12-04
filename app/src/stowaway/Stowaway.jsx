@@ -87,7 +87,7 @@ export default function Stowaway({ day, onHome }) {
   };
 
   return (
-    <GameFrame title="Stowaway" clock={formatTime(state.elapsed)} onHome={onHome} onHelp={() => setHowTo(true)}>
+    <GameFrame game="stowaway" title="Stowaway" clock={formatTime(state.elapsed)} onHome={onHome} onHelp={() => setHowTo(true)}>
       {howTo ? (
         <HowTo
           onPlay={() => setHowTo(false)}
@@ -104,19 +104,19 @@ export default function Stowaway({ day, onHome }) {
         />
       ) : done ? (
         <div className="flex flex-1 flex-col items-center justify-center text-center">
-          <p className="font-serif text-3xl font-bold">{foundCount(state.log)} of {SENTENCES.length} found</p>
-          <button type="button" onClick={() => setShowResults(true)} className="mt-6 w-full rounded-full bg-ink py-3 font-bold text-white">
+          <p className="font-display text-3xl font-bold">{foundCount(state.log)} of {SENTENCES.length} found</p>
+          <button type="button" onClick={() => setShowResults(true)} className="press mt-6 w-full rounded-xl border-2.5 border-ink bg-ink py-3 font-display font-bold text-white shadow-[4px_4px_0_var(--accent)]">
             Results
           </button>
         </div>
       ) : (
         <>
-          <p className="mt-6 text-center text-sm text-ink/70">
+          <p className="mt-6 text-center text-sm text-muted">
             Find the <b className="text-ink">{theme.toLowerCase()}</b> · {state.index + 1} of {SENTENCES.length}
           </p>
           <p
             key={state.index}
-            className="mt-10 text-center font-serif text-[1.7rem] leading-[1.6]"
+            className="mt-10 text-center font-display text-[1.7rem] leading-[1.6]"
             aria-label="Sentence: tap the first and last letter of the hidden word"
           >
             {/* re-key on each miss so the shake replays */}
@@ -128,7 +128,7 @@ export default function Stowaway({ day, onHome }) {
                     type="button"
                     onClick={() => tap(i)}
                     aria-pressed={state.first === i}
-                    className={`rounded px-[1px] transition-colors hover:bg-black/10 ${state.first === i ? 'bg-ink text-white hover:bg-ink' : ''}`}
+                    className={`rounded px-[1px] transition-colors hover:bg-[var(--accent)] ${state.first === i ? 'bg-ink text-white hover:bg-ink' : ''}`}
                   >
                     {ch}
                   </button>
@@ -138,10 +138,10 @@ export default function Stowaway({ day, onHome }) {
               )}
             </span>
           </p>
-          <p className="mt-6 h-5 text-center text-sm text-ink/60" aria-live="polite">
+          <p className="mt-6 h-5 text-center text-sm text-muted" aria-live="polite">
             {state.first !== null ? 'Now tap the last letter.' : state.misses ? `Misses: ${state.misses}` : ''}
           </p>
-          <button type="button" onClick={skip} className="mx-auto mt-auto block rounded-md px-4 py-2 text-sm font-semibold text-ink/60 hover:bg-black/5 hover:text-ink">
+          <button type="button" onClick={skip} className="press rounded-lg border-2 border-ink bg-card px-4 py-2 text-sm font-semibold shadow-hard-sm mx-auto mt-auto block">
             Skip ›
           </button>
           <div className="mt-2">
@@ -157,7 +157,7 @@ export default function Stowaway({ day, onHome }) {
             <Stat label="Found" value={`${foundCount(state.log)}/${SENTENCES.length}`} />
             <Stat label="Misses" value={state.misses} />
           </StatRow>
-          <ul className="mt-4 space-y-2 font-serif">
+          <ul className="mt-4 space-y-2 font-display">
             {SENTENCES.map((s, i) => (
               <li key={i} className="flex gap-2">
                 <span className={state.log[i] === 'found' ? 'text-ok' : 'text-bad'}>{state.log[i] === 'found' ? '✓' : '✕'}</span>

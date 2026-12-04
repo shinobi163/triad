@@ -24,12 +24,12 @@ export default function Modal({ title, onClose, children, dismissable = true }) 
         aria-modal="true"
         aria-label={title}
         onClick={(e) => e.stopPropagation()}
-        className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-t-2xl bg-paper p-6 shadow-xl outline-none sm:rounded-2xl"
+        className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-t-2xl border-2.5 border-b-0 border-ink bg-paper p-6 outline-none sm:rounded-2xl sm:border-b-2.5 sm:shadow-hard-lg"
       >
         <div className="mb-4 flex items-start justify-between gap-4">
-          <h2 className="font-serif text-2xl font-bold">{title}</h2>
+          <h2 className="font-display text-2xl font-bold">{title}</h2>
           {dismissable && (
-            <button type="button" onClick={onClose} className="-mr-2 -mt-1 rounded p-2 text-xl leading-none hover:bg-black/5" aria-label="Close">
+            <button type="button" onClick={onClose} className="press -mr-1 grid h-9 w-9 place-items-center rounded-lg border-2 border-ink bg-card text-xl leading-none shadow-hard-sm" aria-label="Close">
               ×
             </button>
           )}

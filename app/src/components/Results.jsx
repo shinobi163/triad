@@ -4,14 +4,14 @@ import { useState } from 'react';
 export function Stat({ label, value }) {
   return (
     <div className="text-center">
-      <div className="text-2xl font-bold tabular-nums">{value}</div>
-      <div className="text-[0.7rem] uppercase tracking-wider text-ink/60">{label}</div>
+      <div className="font-display text-2xl font-bold tabular-nums">{value}</div>
+      <div className="text-[0.7rem] font-semibold uppercase tracking-wider text-muted">{label}</div>
     </div>
   );
 }
 
 export function StatRow({ children }) {
-  return <div className="grid auto-cols-fr grid-flow-col gap-2 border-y border-black/10 py-4">{children}</div>;
+  return <div className="box grid auto-cols-fr grid-flow-col gap-2 py-3">{children}</div>;
 }
 
 async function copy(text) {
@@ -39,17 +39,17 @@ export function ResultActions({ shareText, onNext, nextLabel = 'Next →', onHom
   return (
     <>
       <div className="mt-6 flex gap-3">
-        <button type="button" onClick={share} className="flex-1 rounded-full border-2 border-ink py-3 font-bold hover:bg-black/5">
-          {copied === 'ok' ? 'Copied ✓' : copied === 'failed' ? "Couldn't copy" : '📋 Share'}
+        <button type="button" onClick={share} className="press flex-1 rounded-xl border-2.5 border-ink bg-card py-3 font-display font-bold shadow-hard">
+          {copied === 'ok' ? 'Copied ✓' : copied === 'failed' ? "Couldn't copy" : 'Share'}
         </button>
         {onNext && (
-          <button type="button" onClick={onNext} className="flex-1 rounded-full bg-ink py-3 font-bold text-white hover:bg-ink/85">
+          <button type="button" onClick={onNext} className="press flex-1 rounded-xl border-2.5 border-ink bg-ink py-3 font-display font-bold text-white shadow-hard">
             {nextLabel}
           </button>
         )}
       </div>
       {onHome && (
-        <button type="button" onClick={onHome} className="mx-auto mt-3 block rounded-md px-3 py-2 text-sm font-semibold text-ink/70 underline-offset-4 hover:text-ink hover:underline">
+        <button type="button" onClick={onHome} className="mx-auto mt-4 block rounded-md px-3 py-2 text-sm font-semibold underline underline-offset-4 hover:bg-black/5">
           ‹ Back to all games
         </button>
       )}

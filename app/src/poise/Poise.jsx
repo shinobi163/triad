@@ -118,7 +118,7 @@ export default function Poise({ day, onHome }) {
   };
 
   return (
-    <GameFrame title="Poise" clock={formatTime(state.elapsed)} onHome={onHome} onHelp={() => setHowTo(true)}>
+    <GameFrame game="poise" title="Poise" clock={formatTime(state.elapsed)} onHome={onHome} onHelp={() => setHowTo(true)}>
       {howTo ? (
         <HowTo
           onPlay={() => setHowTo(false)}
@@ -140,7 +140,7 @@ export default function Poise({ day, onHome }) {
         />
       ) : (
         <>
-          <p className="mx-auto mt-5 min-h-[3rem] max-w-sm text-center text-[0.95rem] text-ink/80" aria-live="polite">
+          <p className="mx-auto mt-5 min-h-[3rem] max-w-sm text-center text-[0.95rem] text-ink" aria-live="polite">
             {instruction(L, state, weights)}
           </p>
 
@@ -148,7 +148,7 @@ export default function Poise({ day, onHome }) {
             <Mobile beam={puzzle.beam} weights={weights} placed={state.placed} ui={{ categories: puzzle.categories, selectedSlot: selected?.slot, onTapSlot: tapSlot }} />
           </div>
 
-          <div className="mx-auto mt-4 flex flex-wrap justify-center gap-2" aria-label="Words">
+          <div className="mx-auto mt-4 flex flex-wrap justify-center gap-2.5" aria-label="Words">
             {WORDS.map((word) => {
               const isHung = hung.has(word);
               const isSel = selected?.word === word;
@@ -159,8 +159,8 @@ export default function Poise({ day, onHome }) {
                   disabled={isHung || done}
                   onClick={() => tapWord(word)}
                   aria-pressed={isSel}
-                  className={`rounded-lg border-2 px-3 py-1.5 font-mono text-sm font-bold tracking-wider transition ${
-                    isHung ? 'border-dashed border-ink/15 text-ink/25' : isSel ? 'border-ink bg-ink text-white' : 'border-ink/20 hover:border-ink'
+                  className={`press rounded-lg border-2 border-ink px-3 py-1.5 font-mono text-sm font-bold tracking-wider ${
+                    isHung ? 'border-dashed text-ink/40' : isSel ? 'bg-ink text-white shadow-[2px_2px_0_var(--accent)]' : 'bg-card shadow-hard-sm'
                   }`}
                 >
                   {word}
@@ -170,20 +170,20 @@ export default function Poise({ day, onHome }) {
             })}
           </div>
 
-          <p className="mt-4 text-center font-mono text-sm tabular-nums text-ink/70">
+          <p className="mt-4 text-center font-mono text-sm tabular-nums text-muted">
             Placed <b className="text-ink">{state.moves}</b> · Par {PAR}
           </p>
 
           <div className="mx-auto mt-auto flex w-full gap-2 pt-6">
             {done ? (
-              <button type="button" onClick={() => setShowResults(true)} className="flex-1 rounded-full bg-ink py-3 font-bold text-white">
+              <button type="button" onClick={() => setShowResults(true)} className="press flex-1 rounded-xl border-2.5 border-ink bg-ink py-3 font-display font-bold text-white shadow-[4px_4px_0_var(--accent)]">
                 Results
               </button>
             ) : (
               <button
                 type="button"
                 onClick={() => { dispatch({ type: 'clear' }); setSelected(null); }}
-                className="flex-1 rounded-full border-2 border-ink py-3 text-sm font-bold hover:bg-black/5"
+                className="press flex-1 rounded-xl border-2.5 border-ink bg-card py-3 font-display font-bold shadow-hard"
               >
                 Clear
               </button>
@@ -204,7 +204,7 @@ export default function Poise({ day, onHome }) {
             <Stat label="Placed" value={state.moves} />
             <Stat label="Par" value={PAR} />
           </StatRow>
-          <h3 className="mt-5 text-xs font-bold uppercase tracking-wider text-ink/50">Why it balances</h3>
+          <h3 className="mt-5 text-xs font-bold uppercase tracking-wider text-muted">Why it balances</h3>
           <ul className="mt-2 space-y-1 font-mono text-sm">
             {beams(puzzle.beam).map(({ id, beam }) => {
               const t = torques(beam, weights);
