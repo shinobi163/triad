@@ -19,7 +19,7 @@ function Streak() {
   if (!best) return null;
   return (
     <div className="text-right" aria-label="Streak">
-      <span className="inline-flex items-center gap-1.5 rounded-lg border-2.5 border-ink bg-[#FFD84D] px-2.5 py-1 text-sm font-bold shadow-hard-sm">
+      <span className="inline-flex items-center gap-1.5 rounded-lg border-2.5 border-ink bg-[#B6FF00] px-2.5 py-1 text-sm font-bold shadow-hard-sm">
         <Flame />
         {current}-day streak
       </span>
@@ -59,7 +59,7 @@ export default function Hub({ day, latest, onDay, onOpen }) {
     <div className="min-h-[100dvh] bg-paper">
       <main className="mx-auto max-w-md px-4 pb-12 pt-10 sm:pt-16">
         <div className="flex items-start justify-between gap-4">
-          <h1 className="font-display text-6xl font-bold leading-[0.9] tracking-tighter">Wits</h1>
+          <h1 className="font-display text-6xl font-bold leading-[0.9] tracking-tighter [text-shadow:4px_4px_0_#FF2E93]">Wits</h1>
           <Streak />
         </div>
         <div className="mt-5 flex items-center gap-2">
